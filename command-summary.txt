@@ -1,0 +1,1393 @@
+Command: help
+Description: Show available commands and usage information
+Category: Information
+Permission: NONE
+Aliases: commands, h
+Usage: ,help
+
+Command: ping
+Description: Check bot latency and responsiveness
+Category: Utility
+Permission: NONE
+Aliases: pong
+Usage: ,ping
+
+Command: prefix
+Description: Manage command prefixes for servers and users
+Category: Configuration
+Permission: ADMINISTRATOR
+Aliases: prefixes
+Usage: ,prefix
+Subcommands:
+  - Name: view
+    Description: View the current effective command prefix
+    Usage: ,prefix view
+    Permission: NONE
+  - Name: set
+    Description: Set a custom prefix for this guild
+    Usage: ,prefix set <prefix>
+    Permission: ADMINISTRATOR
+  - Name: remove
+    Description: Remove the guild-specific command prefix
+    Usage: ,prefix remove
+    Permission: ADMINISTRATOR
+    Aliases: reset
+  - Name: self
+    Description: Set a personal prefix across all servers
+    Usage: ,prefix self <prefix>
+    Permission: NONE
+
+Command: boosterrole
+Description: Manage advanced booster role settings
+Category: Roles
+Permission: NONE
+Aliases: br
+Usage: ,boosterrole
+Subcommands:
+  - Name: create
+    Description: Create your own booster role
+    Usage: ,boosterrole create <color> <name>
+    Permission: BOOSTER_ONLY
+  - Name: icon
+    Description: Set an icon for booster role
+    Usage: ,boosterrole icon <url>
+    Permission: BOOSTER_ONLY
+  - Name: limit
+    Description: Set limit for booster roles
+    Usage: ,boosterrole limit <number>
+    Permission: MANAGE_GUILD
+  - Name: base
+    Description: Set the base role for booster roles
+    Usage: ,boosterrole base <role>
+    Permission: MANAGE_GUILD
+  - Name: cleanup
+    Description: Clean up unused booster roles
+    Usage: ,boosterrole cleanup
+    Permission: MANAGE_GUILD
+  - Name: color
+    Description: Get your own custom booster color role
+    Usage: ,boosterrole color <color>
+    Permission: BOOSTER_ONLY
+  - Name: random
+    Description: Set a booster role with a random hex code
+    Usage: ,boosterrole random
+    Permission: BOOSTER_ONLY
+  - Name: award
+    Description: Reward a member a specific role upon boost
+    Usage: ,boosterrole award <role>
+    Permission: MANAGE_GUILD
+  - Name: award unset
+    Description: Remove the reward role
+    Usage: ,boosterrole award unset
+    Permission: MANAGE_GUILD
+    Aliases: award_unset
+  - Name: award view
+    Description: View the current award role
+    Usage: ,boosterrole award view
+    Permission: MANAGE_GUILD
+    Aliases: award_view
+  - Name: filter
+    Description: Blacklist words for booster role names
+    Usage: ,boosterrole filter <word>
+    Permission: MANAGE_GUILD
+  - Name: filter list
+    Description: List blocked words for booster role names
+    Usage: ,boosterrole filter list
+    Permission: MANAGE_GUILD
+    Aliases: filter_list
+  - Name: remove
+    Description: Remove custom booster role
+    Usage: ,boosterrole remove
+    Permission: BOOSTER_ONLY
+  - Name: list
+    Description: View all booster roles
+    Usage: ,boosterrole list
+    Permission: MANAGE_GUILD
+  - Name: link
+    Description: Link an existing role to be a booster role
+    Usage: ,boosterrole link <member> <role>
+    Permission: MANAGE_GUILD
+  - Name: share
+    Description: Share your booster role with others
+    Usage: ,boosterrole share <member>
+    Permission: NONE
+  - Name: share max
+    Description: Set the max members in a booster role
+    Usage: ,boosterrole share max <number>
+    Permission: MANAGE_GUILD
+    Aliases: share_max
+  - Name: share limit
+    Description: Limit how many booster roles a member can have
+    Usage: ,boosterrole share limit <number>
+    Permission: MANAGE_GUILD
+    Aliases: share_limit
+  - Name: share list
+    Description: List members in your booster role
+    Usage: ,boosterrole share list
+    Permission: MANAGE_GUILD
+    Aliases: share_list
+  - Name: share remove
+    Description: Remove yourself from a shared booster role
+    Usage: ,boosterrole share remove
+    Permission: NONE
+    Aliases: share_remove
+  - Name: dominant
+    Description: Set booster roles color to the most dominant avatar color
+    Usage: ,boosterrole dominant
+    Permission: BOOSTER_ONLY
+  - Name: rename
+    Description: Edit your booster roles name
+    Usage: ,boosterrole rename <new name>
+    Permission: BOOSTER_ONLY
+
+Command: settings
+Description: Manage server configuration and moderation settings
+Category: Configuration
+Permission: MANAGE_GUILD
+Aliases: setting
+Usage: ,settings
+Subcommands:
+  - Name: server
+    Description: View server configuration
+    Usage: ,settings server
+    Permission: MANAGE_GUILD
+  - Name: premiumrole
+    Description: Set the Premium Members role
+    Usage: ,settings premiumrole <role>
+    Permission: MANAGE_GUILD
+  - Name: dj
+    Description: Set the DJ role
+    Usage: ,settings dj <role>
+    Permission: MANAGE_GUILD
+  - Name: reset
+    Description: Reset moderation configuration
+    Usage: ,settings reset
+    Permission: ADMINISTRATOR
+  - Name: jailmsg
+    Description: Set a custom jail message
+    Usage: ,settings jailmsg <message>
+    Permission: MANAGE_GUILD
+  - Name: config
+    Description: View guild settings configuration
+    Usage: ,settings config
+    Permission: MANAGE_GUILD
+  - Name: autonick
+    Description: Set a join nickname
+    Usage: ,settings autonick <nick>
+    Permission: MANAGE_GUILD
+  - Name: baserole
+    Description: Set the base role for boost roles
+    Usage: ,settings baserole <role>
+    Permission: MANAGE_GUILD
+  - Name: jail
+    Description: Set the jail channel
+    Usage: ,settings jail <channel>
+    Permission: MANAGE_GUILD
+  - Name: muted
+    Description: Set the muted role
+    Usage: ,settings muted <role>
+    Permission: MANAGE_GUILD
+  - Name: joinlogs
+    Description: Set the join/leave log channel
+    Usage: ,settings joinlogs <channel>
+    Permission: MANAGE_GUILD
+  - Name: googlesafetylevel
+    Description: Enable or disable Google safety level
+    Usage: ,settings googlesafetylevel <yes|no>
+    Permission: MANAGE_GUILD
+  - Name: modlog
+    Description: Set moderation logs channel
+    Usage: ,settings modlog <channel>
+    Permission: MANAGE_GUILD
+  - Name: staff
+    Description: Manage staff roles
+    Usage: ,settings staff <add|remove|list> [role]
+    Permission: MANAGE_GUILD
+  - Name: autoplay
+    Description: Set autoplay behavior for music
+    Usage: ,settings autoplay <on|off>
+    Permission: MANAGE_GUILD
+
+Command: automod
+Description: Configure automatic moderation and server protection
+Category: Moderation
+Permission: MANAGE_GUILD
+Usage: ,automod
+Subcommands:
+  - Name: status
+    Description: View automod settings
+    Usage: ,automod status
+    Permission: MANAGE_GUILD
+  - Name: enable
+    Description: Enable automod
+    Usage: ,automod enable
+    Permission: MANAGE_GUILD
+  - Name: disable
+    Description: Disable automod
+    Usage: ,automod disable
+    Permission: MANAGE_GUILD
+  - Name: set
+    Description: Configure an automod option
+    Usage: ,automod set <option> <value>
+    Permission: MANAGE_GUILD
+  - Name: bannedwords
+    Description: Manage banned words
+    Usage: ,automod bannedwords <add|remove|list|reset> [word]
+    Permission: MANAGE_GUILD
+  - Name: exceptions
+    Description: Manage staff exceptions for automod
+    Usage: ,automod exceptions <add|remove|list> <role>
+    Permission: MANAGE_GUILD
+
+Command: ticket
+Description: Manage support tickets in the server
+Category: Tickets
+Permission: MANAGE_GUILD
+Usage: ,ticket
+Subcommands:
+  - Name: create
+    Description: Create a new support ticket
+    Usage: ,ticket create <subject>
+    Permission: NONE
+  - Name: close
+    Description: Close the current ticket
+    Usage: ,ticket close
+    Permission: NONE
+  - Name: status
+    Description: View ticket system configuration
+    Usage: ,ticket status
+    Permission: NONE
+  - Name: set
+    Description: Configure ticket settings
+    Usage: ,ticket set <category|supportrole|transcript|staffrole> <value>
+    Permission: MANAGE_GUILD
+
+Command: boosts
+Description: Set up boost messages in one or multiple channels
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,boosts
+Subcommands:
+  - Name: view
+    Description: View a boost message for a channel
+    Usage: ,boosts view <channel>
+    Permission: MANAGE_GUILD
+  - Name: variables
+    Description: View all available variables for boost messages
+    Usage: ,boosts variables
+    Permission: MANAGE_GUILD
+  - Name: add
+    Description: Add a boost message to a channel
+    Usage: ,boosts add <channel> <message>
+    Permission: MANAGE_GUILD
+  - Name: list
+    Description: View all boost messages
+    Usage: ,boosts list
+    Permission: MANAGE_GUILD
+  - Name: remove
+    Description: Remove a boost message from a channel
+    Usage: ,boosts remove <channel>
+    Permission: MANAGE_GUILD
+
+Command: alias
+Description: Create your own shortcuts for commands
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,alias
+Subcommands:
+  - Name: remove
+    Description: Remove an alias for a command
+    Usage: ,alias remove <shortcut>
+    Permission: MANAGE_GUILD
+  - Name: reset
+    Description: Reset every alias for all commands
+    Usage: ,alias reset
+    Permission: MANAGE_GUILD
+  - Name: add
+    Description: Create an alias for a command
+    Usage: ,alias add <shortcut> <command>
+    Permission: MANAGE_GUILD
+  - Name: list
+    Description: List every alias for all commands
+    Usage: ,alias list
+    Permission: MANAGE_GUILD
+  - Name: removeall
+    Description: Remove an alias for a command
+    Usage: ,alias removeall <command>
+    Permission: MANAGE_GUILD
+  - Name: view
+    Description: View command execution for an alias
+    Usage: ,alias view <shortcut>
+    Permission: MANAGE_GUILD
+
+Command: stickymessage
+Description: Set up sticky messages in one or multiple channels
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,stickymessage
+Subcommands:
+  - Name: list
+    Description: View all sticky messages
+    Usage: ,stickymessage list
+    Permission: MANAGE_GUILD
+  - Name: remove
+    Description: Remove a sticky message from a channel
+    Usage: ,stickymessage remove <channel>
+    Permission: MANAGE_GUILD
+  - Name: view
+    Description: View the sticky message for a channel
+    Usage: ,stickymessage view <channel>
+    Permission: MANAGE_GUILD
+  - Name: add
+    Description: Add a sticky message to a channel
+    Usage: ,stickymessage add <channel> <message>
+    Permission: MANAGE_GUILD
+
+Command: welcome
+Description: Set up a welcome message in one or multiple channels
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,welcome
+Subcommands:
+  - Name: view
+    Description: View welcome message for a channel
+    Usage: ,welcome view <channel>
+    Permission: MANAGE_GUILD
+  - Name: variables
+    Description: View all available variables for welcome messages
+    Usage: ,welcome variables
+    Permission: MANAGE_GUILD
+  - Name: remove
+    Description: Remove a welcome message from a channel
+    Usage: ,welcome remove <channel>
+    Permission: MANAGE_GUILD
+  - Name: list
+    Description: View all welcome messages
+    Usage: ,welcome list
+    Permission: MANAGE_GUILD
+  - Name: add
+    Description: Add a welcome message for a channel
+    Usage: ,welcome add <channel> <message>
+    Permission: MANAGE_GUILD
+
+Command: goodbye
+Description: Set up a goodbye message in one or multiple channels
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,goodbye
+Subcommands:
+  - Name: variables
+    Description: View all available variables for goodbye messages
+    Usage: ,goodbye variables
+    Permission: MANAGE_GUILD
+  - Name: add
+    Description: Add a goodbye message for a channel
+    Usage: ,goodbye add <channel> <message>
+    Permission: MANAGE_GUILD
+  - Name: view
+    Description: View goodbye message for a channel
+    Usage: ,goodbye view <channel>
+    Permission: MANAGE_GUILD
+  - Name: remove
+    Description: Remove a goodbye message from a channel
+    Usage: ,goodbye remove <channel>
+    Permission: MANAGE_GUILD
+  - Name: list
+    Description: View all goodbye messages
+    Usage: ,goodbye list
+    Permission: MANAGE_GUILD
+
+Command: imgonly
+Description: Set up image + caption only channels
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,imgonly
+Subcommands:
+  - Name: add
+    Description: Set a gallery channel
+    Usage: ,imgonly add <channel>
+    Permission: MANAGE_GUILD
+  - Name: list
+    Description: View all gallery channels
+    Usage: ,imgonly list
+    Permission: MANAGE_GUILD
+  - Name: remove
+    Description: Remove a gallery channel
+    Usage: ,imgonly remove <channel>
+    Permission: MANAGE_GUILD
+
+Command: invoke
+Description: Change punishment messages for DM or command response
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,invoke
+Subcommands:
+  - Name: unmute
+    Description: Change unmute messages
+    Usage: ,invoke unmute <dm|message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: dm
+        Description: Change unmute message for Direct Messages
+        Usage: ,invoke unmute dm <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the unmute message for Direct Messages
+            Usage: ,invoke unmute dm view
+            Permission: MANAGE_GUILD
+      - Name: message
+        Description: Change unmute message for command response
+        Usage: ,invoke unmute message <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the unmute message for command response
+            Usage: ,invoke unmute message view
+            Permission: MANAGE_GUILD
+  - Name: kick
+    Description: Change kick messages
+    Usage: ,invoke kick <dm|message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: message
+        Description: Change kick message for command response
+        Usage: ,invoke kick message <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the kick message for command response
+            Usage: ,invoke kick message view
+            Permission: MANAGE_GUILD
+      - Name: dm
+        Description: Change kick message for Direct Messages
+        Usage: ,invoke kick dm <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the kick message for Direct Messages
+            Usage: ,invoke kick dm view
+            Permission: MANAGE_GUILD
+  - Name: tempban
+    Description: Change tempban messages
+    Usage: ,invoke tempban <dm|message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: dm
+        Description: Change tempban message for Direct Messages
+        Usage: ,invoke tempban dm <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the tempban message for Direct Messages
+            Usage: ,invoke tempban dm view
+            Permission: MANAGE_GUILD
+      - Name: message
+        Description: Change tempban message for command response
+        Usage: ,invoke tempban message <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the tempban message for command response
+            Usage: ,invoke tempban message view
+            Permission: MANAGE_GUILD
+  - Name: unban
+    Description: Change unban messages
+    Usage: ,invoke unban <dm|message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: dm
+        Description: Change unban message for Direct Messages
+        Usage: ,invoke unban dm <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the unban message for Direct Messages
+            Usage: ,invoke unban dm view
+            Permission: MANAGE_GUILD
+      - Name: message
+        Description: Change unban message for command response
+        Usage: ,invoke unban message <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the unban message for command response
+            Usage: ,invoke unban message view
+            Permission: MANAGE_GUILD
+  - Name: softban
+    Description: Change softban messages
+    Usage: ,invoke softban <dm|message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: dm
+        Description: Change softban message for Direct Messages
+        Usage: ,invoke softban dm <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the softban message for Direct Messages
+            Usage: ,invoke softban dm view
+            Permission: MANAGE_GUILD
+      - Name: message
+        Description: Change softban message for command response
+        Usage: ,invoke softban message <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the softban message for command response
+            Usage: ,invoke softban message view
+            Permission: MANAGE_GUILD
+  - Name: jail
+    Description: Change jail messages
+    Usage: ,invoke jail <dm|message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: dm
+        Description: Change jail message for Direct Messages
+        Usage: ,invoke jail dm <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the jail message for Direct Messages
+            Usage: ,invoke jail dm view
+            Permission: MANAGE_GUILD
+      - Name: message
+        Description: Change jail message for command response
+        Usage: ,invoke jail message <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the jail message for command response
+            Usage: ,invoke jail message view
+            Permission: MANAGE_GUILD
+  - Name: untimeout
+    Description: Change untimeout messages
+    Usage: ,invoke untimeout <dm|message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: dm
+        Description: Change untimeout message for Direct Messages
+        Usage: ,invoke untimeout dm <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the untimeout message for Direct Messages
+            Usage: ,invoke untimeout dm view
+            Permission: MANAGE_GUILD
+      - Name: message
+        Description: Change untimeout message for command response
+        Usage: ,invoke untimeout message <message>
+        Permission: MANAGE_GUILD
+        Subcommands:
+          - Name: view
+            Description: View the untimeout message for command response
+            Usage: ,invoke untimeout message view
+            Permission: MANAGE_GUILD
+  - Name: iunmute
+    Description: Change internal unmute messages
+    Usage: ,invoke iunmute <message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: message
+        Description: Change iunmute message for command response
+        Usage: ,invoke iunmute message <message>
+        Permission: MANAGE_GUILD
+      - Name: view
+        Description: View the iunmute message for command response
+        Usage: ,invoke iunmute message view
+        Permission: MANAGE_GUILD
+  - Name: mute
+    Description: Change mute messages
+    Usage: ,invoke mute <message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: message
+        Description: Change mute message for command response
+        Usage: ,invoke mute message <message>
+        Permission: MANAGE_GUILD
+      - Name: dm
+        Description: Change mute message for Direct Messages
+        Usage: ,invoke mute dm <message>
+        Permission: MANAGE_GUILD
+      - Name: view
+        Description: View the mute message for command response
+        Usage: ,invoke mute message view
+        Permission: MANAGE_GUILD
+      - Name: dmview
+        Description: View the mute message for Direct Messages
+        Usage: ,invoke mute dm view
+        Permission: MANAGE_GUILD
+  - Name: ban
+    Description: Change ban messages
+    Usage: ,invoke ban <message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: message
+        Description: Change ban message for command response
+        Usage: ,invoke ban message <message>
+        Permission: MANAGE_GUILD
+      - Name: dm
+        Description: Change ban message for Direct Messages
+        Usage: ,invoke ban dm <message>
+        Permission: MANAGE_GUILD
+      - Name: view
+        Description: View the ban message for command response
+        Usage: ,invoke ban message view
+        Permission: MANAGE_GUILD
+      - Name: dmview
+        Description: View the ban message for Direct Messages
+        Usage: ,invoke ban dm view
+        Permission: MANAGE_GUILD
+  - Name: imute
+    Description: Change imute messages
+    Usage: ,invoke imute <message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: message
+        Description: Change imute message for command response
+        Usage: ,invoke imute message <message>
+        Permission: MANAGE_GUILD
+      - Name: dm
+        Description: Change imute message for Direct Messages
+        Usage: ,invoke imute dm <message>
+        Permission: MANAGE_GUILD
+      - Name: view
+        Description: View the imute message for command response
+        Usage: ,invoke imute message view
+        Permission: MANAGE_GUILD
+      - Name: dmview
+        Description: View the imute message for Direct Messages
+        Usage: ,invoke imute dm view
+        Permission: MANAGE_GUILD
+  - Name: unjail
+    Description: Change unjail messages
+    Usage: ,invoke unjail <dm|message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: message
+        Description: Change unjail message for command response
+        Usage: ,invoke unjail message <message>
+        Permission: MANAGE_GUILD
+      - Name: dm
+        Description: Change unjail message for Direct Messages
+        Usage: ,invoke unjail dm <message>
+        Permission: MANAGE_GUILD
+      - Name: view
+        Description: View the unjail message for command response
+        Usage: ,invoke unjail message view
+        Permission: MANAGE_GUILD
+      - Name: dmview
+        Description: View the unjail message for Direct Messages
+        Usage: ,invoke unjail dm view
+        Permission: MANAGE_GUILD
+  - Name: warn
+    Description: Change warn messages
+    Usage: ,invoke warn <message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: message
+        Description: Change warn message for command response
+        Usage: ,invoke warn message <message>
+        Permission: MANAGE_GUILD
+      - Name: dm
+        Description: Change warn message for Direct Messages
+        Usage: ,invoke warn dm <message>
+        Permission: MANAGE_GUILD
+      - Name: view
+        Description: View the warn message for command response
+        Usage: ,invoke warn message view
+        Permission: MANAGE_GUILD
+      - Name: dmview
+        Description: View the warn message for Direct Messages
+        Usage: ,invoke warn dm view
+        Permission: MANAGE_GUILD
+  - Name: rmute
+    Description: Change rmute messages
+    Usage: ,invoke rmute <message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: message
+        Description: Change rmute message for command response
+        Usage: ,invoke rmute message <message>
+        Permission: MANAGE_GUILD
+      - Name: view
+        Description: View the rmute message for command response
+        Usage: ,invoke rmute message view
+        Permission: MANAGE_GUILD
+  - Name: runmute
+    Description: Change runmute messages
+    Usage: ,invoke runmute <message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: message
+        Description: Change runmute message for command response
+        Usage: ,invoke runmute message <message>
+        Permission: MANAGE_GUILD
+      - Name: view
+        Description: View the runmute message for command response
+        Usage: ,invoke runmute message view
+        Permission: MANAGE_GUILD
+  - Name: hardban
+    Description: Change hardban messages
+    Usage: ,invoke hardban <message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: message
+        Description: Change hardban message for command response
+        Usage: ,invoke hardban message <message>
+        Permission: MANAGE_GUILD
+      - Name: view
+        Description: View the hardban message for command response
+        Usage: ,invoke hardban message view
+        Permission: MANAGE_GUILD
+  - Name: timeout
+    Description: Change timeout messages
+    Usage: ,invoke timeout <message>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: dm
+        Description: Change timeout message for Direct Messages
+        Usage: ,invoke timeout dm <message>
+        Permission: MANAGE_GUILD
+      - Name: message
+        Description: Change timeout message for command response
+        Usage: ,invoke timeout message <message>
+        Permission: MANAGE_GUILD
+      - Name: view
+        Description: View the timeout message for command response
+        Usage: ,invoke timeout message view
+        Permission: MANAGE_GUILD
+      - Name: dmview
+        Description: View the timeout message for Direct Messages
+        Usage: ,invoke timeout dm view
+        Permission: MANAGE_GUILD
+
+Command: filter
+Description: View a variety of options to help clean chat
+Category: Other
+Permission: MANAGE_CHANNELS
+Usage: ,filter
+Subcommands:
+  - Name: invites
+    Description: Delete any message that contains a server link
+    Usage: ,filter invites <setting>
+    Permission: MANAGE_CHANNELS
+    Subcommands:
+      - Name: exempt
+        Description: Exempt roles from the invite filter
+        Usage: ,filter invites exempt <role>
+        Permission: MANAGE_CHANNELS
+        Subcommands:
+          - Name: list
+            Description: View list of roles exempted from invites filter
+            Usage: ,filter invites exempt list
+            Permission: MANAGE_CHANNELS
+  - Name: massmention
+    Description: Delete any message exceeding the threshold for user mentions
+    Usage: ,filter massmention <setting>
+    Permission: MANAGE_CHANNELS
+    Subcommands:
+      - Name: exempt
+        Description: Exempt roles from the mass mention filter
+        Usage: ,filter massmention exempt <role>
+        Permission: MANAGE_CHANNELS
+        Subcommands:
+          - Name: list
+            Description: View roles exempted from massmention filter
+            Usage: ,filter massmention exempt list
+            Permission: MANAGE_CHANNELS
+  - Name: spoilers
+    Description: Delete any message exceeding the threshold for spoilers
+    Usage: ,filter spoilers <setting>
+    Permission: MANAGE_CHANNELS
+    Subcommands:
+      - Name: exempt
+        Description: Exempt roles from the spoilers filter
+        Usage: ,filter spoilers exempt <role>
+        Permission: MANAGE_CHANNELS
+        Subcommands:
+          - Name: list
+            Description: View roles exempted from spoilers filter
+            Usage: ,filter spoilers exempt list
+            Permission: MANAGE_CHANNELS
+  - Name: links
+    Description: Delete any message that contains a link
+    Usage: ,filter links <setting>
+    Permission: MANAGE_CHANNELS
+    Subcommands:
+      - Name: exempt
+        Description: Exempt roles from the links filter
+        Usage: ,filter links exempt <role>
+        Permission: MANAGE_CHANNELS
+        Subcommands:
+          - Name: list
+            Description: View roles exempted from links filter
+            Usage: ,filter links exempt list
+            Permission: MANAGE_CHANNELS
+      - Name: whitelist
+        Description: Whitelist links from the links filter
+        Usage: ,filter links whitelist <channel|url>
+        Permission: MANAGE_CHANNELS
+  - Name: regex
+    Description: Add or remove a regex pattern
+    Usage: ,filter regex <pattern>
+    Permission: MANAGE_GUILD
+  - Name: emoji
+    Description: Delete any message exceeding the threshold for emojis
+    Usage: ,filter emoji <setting>
+    Permission: MANAGE_CHANNELS
+    Subcommands:
+      - Name: exempt
+        Description: Exempt roles from the emoji filter
+        Usage: ,filter emoji exempt <role>
+        Permission: MANAGE_CHANNELS
+        Subcommands:
+          - Name: list
+            Description: View roles exempted from emoji filter
+            Usage: ,filter emoji exempt list
+            Permission: MANAGE_CHANNELS
+  - Name: word
+    Description: Add a filtered word
+    Usage: ,filter add <word>
+    Permission: MANAGE_GUILD
+  - Name: migrate
+    Description: Migrate filtered words to Discord Automod
+    Usage: ,filter word migrate
+    Permission: MANAGE_GUILD
+  - Name: exempt
+    Description: Exempt roles from the word filter
+    Usage: ,filter exempt <role>
+    Permission: MANAGE_CHANNELS
+  - Name: remove
+    Description: Remove a filtered word
+    Usage: ,filter remove <word>
+    Permission: MANAGE_GUILD
+  - Name: reset
+    Description: Reset all legacy filtered words
+    Usage: ,filter reset
+    Permission: MANAGE_GUILD
+  - Name: list
+    Description: List filtered words in guild
+    Usage: ,filter list
+    Permission: MANAGE_CHANNELS
+
+Command: autoresponder
+Description: Set up automatic replies to messages matching a trigger
+Category: Other
+Permission: MANAGE_CHANNELS
+Usage: ,autoresponder
+Subcommands:
+  - Name: list
+    Description: View auto-reply triggers in guild
+    Usage: ,autoresponder list
+    Permission: MANAGE_CHANNELS
+  - Name: list tickets
+    Description: View ticket auto-reply triggers in guild
+    Usage: ,autoresponder list tickets
+    Permission: MANAGE_CHANNELS
+  - Name: remove
+    Description: Remove a reply for a trigger word
+    Usage: ,autoresponder remove <trigger>
+    Permission: MANAGE_CHANNELS
+  - Name: role
+    Description: Assign or remove roles on messages matching a trigger
+    Usage: ,autoresponder role <add|remove> <role> <trigger>
+    Permission: MANAGE_CHANNELS
+    Subcommands:
+      - Name: add
+        Description: Add a role to be given when an autoresponder is triggered
+        Usage: ,autoresponder role add <role> <trigger>
+        Permission: MANAGE_CHANNELS
+      - Name: add list
+        Description: View roles assigned upon messages matching a trigger
+        Usage: ,autoresponder role add list <trigger>
+        Permission: MANAGE_CHANNELS
+      - Name: remove
+        Description: Add a role to be removed when an autoresponder is triggered
+        Usage: ,autoresponder role remove <role> <trigger>
+        Permission: MANAGE_CHANNELS
+      - Name: remove list
+        Description: View roles removed upon messages matching a trigger
+        Usage: ,autoresponder role remove list <trigger>
+        Permission: MANAGE_CHANNELS
+  - Name: variables
+    Description: View a list of available variables
+    Usage: ,autoresponder variables
+    Permission: MANAGE_CHANNELS
+  - Name: update
+    Description: Update a reply for a trigger word
+    Usage: ,autoresponder update <args>
+    Permission: MANAGE_CHANNELS
+  - Name: exclusive
+    Description: Toggle exclusive access for an autoresponder to a role or channel
+    Usage: ,autoresponder exclusive <role|channel> <trigger>
+    Permission: MANAGE_CHANNELS
+    Subcommands:
+      - Name: list
+        Description: View exclusive access list for a trigger
+        Usage: ,autoresponder exclusive list <trigger>
+        Permission: MANAGE_CHANNELS
+  - Name: add
+    Description: Create a reply for a trigger word
+    Usage: ,autoresponder add <args>
+    Permission: MANAGE_CHANNELS
+  - Name: reset
+    Description: Remove every auto response
+    Usage: ,autoresponder reset
+    Permission: MANAGE_CHANNELS
+
+Command: pagination
+Description: Set up multiple embeds on one message
+Category: Other
+Permission: MANAGE_MESSAGES
+Usage: ,pagination
+Subcommands:
+  - Name: remove
+    Description: Remove a page from a pagination embed
+    Usage: ,pagination remove <messageLink> <id>
+    Permission: MANAGE_MESSAGES
+  - Name: add
+    Description: Add a page to a pagination embed
+    Usage: ,pagination add <messageLink> <embedCode>
+    Permission: MANAGE_MESSAGES
+  - Name: list
+    Description: View all existing pagination embeds
+    Usage: ,pagination list
+    Permission: MANAGE_MESSAGES
+  - Name: set
+    Description: Set up an existing embed to be paginated
+    Usage: ,pagination set <messageLink>
+    Permission: MANAGE_MESSAGES
+  - Name: delete
+    Description: Delete a pagination embed entirely
+    Usage: ,pagination delete <messageLink>
+    Permission: MANAGE_MESSAGES
+  - Name: reset
+    Description: Remove every existing pagination in guild
+    Usage: ,pagination reset
+    Permission: ADMINISTRATOR
+  - Name: restorereactions
+    Description: Restore reactions to an existing pagination
+    Usage: ,pagination restorereactions <messageLink>
+    Permission: MANAGE_MESSAGES
+  - Name: update
+    Description: Update an existing page on a pagination embed
+    Usage: ,pagination update <messageLink> <id> <embedCode>
+    Permission: MANAGE_MESSAGES
+
+Command: enablecommand
+Description: Enable a previously disabled command in a channel
+Category: Other
+Permission: MANAGE_CHANNELS
+Usage: ,enablecommand
+Subcommands:
+  - Name: all
+    Description: Enable a command in every channel
+    Usage: ,enablecommand all <command>
+    Permission: MANAGE_CHANNELS
+
+Command: copydisabled
+Description: Copy disabled modules, events, filters and commands to another channel
+Category: Other
+Permission: MANAGE_CHANNELS
+Usage: ,copydisabled
+
+Command: disablecommand
+Description: Disable a command in a channel
+Category: Other
+Permission: MANAGE_CHANNELS
+Usage: ,disablecommand
+Subcommands:
+  - Name: list
+    Description: View a list of disabled commands in guild
+    Usage: ,disablecommand list
+    Permission: MANAGE_CHANNELS
+  - Name: all
+    Description: Disable a command in every channel
+    Usage: ,disablecommand all <command>
+    Permission: MANAGE_CHANNELS
+
+Command: enableevent
+Description: Enable a bot event in a channel
+Category: Other
+Permission: MANAGE_CHANNELS
+Usage: ,enableevent
+Subcommands:
+  - Name: all
+    Description: Enable a bot event in every channel
+    Usage: ,enableevent all <event>
+    Permission: MANAGE_CHANNELS
+
+Command: disableevent
+Description: Disable a bot event in a channel
+Category: Other
+Permission: MANAGE_CHANNELS
+Usage: ,disableevent
+Subcommands:
+  - Name: list
+    Description: View a list of disabled bot events in guild
+    Usage: ,disableevent list
+    Permission: MANAGE_CHANNELS
+  - Name: all
+    Description: Disable a bot event in every channel
+    Usage: ,disableevent all <event>
+    Permission: MANAGE_CHANNELS
+
+Command: enablemodule
+Description: Enable a module in a channel
+Category: Other
+Permission: NONE
+Usage: ,enablemodule
+Subcommands:
+  - Name: all
+    Description: Enable a module in every channel
+    Usage: ,enablemodule all <module>
+    Permission: MANAGE_CHANNELS
+
+Command: disablemodule
+Description: Disable a module in a channel
+Category: Other
+Permission: MANAGE_CHANNELS
+Usage: ,disablemodule
+Subcommands:
+  - Name: list
+    Description: View a list of disabled modules in guild
+    Usage: ,disablemodule list
+    Permission: MANAGE_CHANNELS
+  - Name: all
+    Description: Disable a module in every channel
+    Usage: ,disablemodule all <module>
+    Permission: MANAGE_CHANNELS
+
+Command: ignore
+Description: Ignore a member or channel from bot actions
+Category: Other
+Permission: ADMINISTRATOR
+Usage: ,ignore
+Subcommands:
+  - Name: remove
+    Description: Remove ignoring for a member or channel
+    Usage: ,ignore remove <member|channel>
+    Permission: ADMINISTRATOR
+  - Name: add
+    Description: Ignore a member or channel
+    Usage: ,ignore add <member|channel>
+    Permission: ADMINISTRATOR
+  - Name: list
+    Description: View a list of ignored members or channels
+    Usage: ,ignore list
+    Permission: ADMINISTRATOR
+
+Command: seticon
+Description: Set a new guild icon
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,seticon
+
+Command: setsplashbackground
+Description: Set a new guild splash background
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,setsplashbackground
+
+Command: setbanner
+Description: Set a new guild banner
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,setbanner
+
+Command: unpin
+Description: Unpin a message
+Category: Other
+Permission: MANAGE_MESSAGES
+Usage: ,unpin
+
+Command: pin
+Description: Pin the most recent message or by URL
+Category: Other
+Permission: MANAGE_MESSAGES
+Usage: ,pin
+
+Command: firstmessage
+Description: Get a link for the first message in a channel
+Category: Other
+Permission: NONE
+Usage: ,firstmessage
+
+Command: pins
+Description: Manage the pin archival system
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,pins
+Subcommands:
+  - Name: config
+    Description: View the pin archival config
+    Usage: ,pins config
+    Permission: MANAGE_GUILD
+  - Name: set
+    Description: Enable or disable the pin archival system
+    Usage: ,pins set <option>
+    Permission: MANAGE_GUILD
+  - Name: reset
+    Description: Reset the pin archival config
+    Usage: ,pins reset
+    Permission: MANAGE_GUILD
+  - Name: archive
+    Description: Archive the pins in the current channel
+    Usage: ,pins archive
+    Permission: MANAGE_GUILD
+  - Name: unpin
+    Description: Enable or disable the unpinning of messages during archival
+    Usage: ,pins unpin <option>
+    Permission: MANAGE_GUILD
+  - Name: channel
+    Description: Set the pin archival channel
+    Usage: ,pins channel <channel>
+    Permission: MANAGE_GUILD
+
+Command: webhook
+Description: Set up webhooks in your server
+Category: Other
+Permission: MANAGE_WEBHOOKS
+Usage: ,webhook
+Subcommands:
+  - Name: edit
+    Description: Send message to existing channel webhook
+    Usage: ,webhook edit <messageLink> <message|embed code>
+    Permission: MANAGE_WEBHOOKS
+  - Name: lock
+    Description: Lock your webhook from being accessed by others
+    Usage: ,webhook lock <identifier>
+    Permission: MANAGE_WEBHOOKS
+  - Name: delete
+    Description: Delete webhook for a channel
+    Usage: ,webhook delete <identifier>
+    Permission: MANAGE_WEBHOOKS
+  - Name: unlock
+    Description: Unlock your webhook from being accessed by others
+    Usage: ,webhook unlock <identifier>
+    Permission: MANAGE_WEBHOOKS
+  - Name: send
+    Description: Send message to existing channel webhook
+    Usage: ,webhook send <identifier> <message|embed code>
+    Permission: MANAGE_WEBHOOKS
+  - Name: create
+    Description: Create webhook to forward messages to
+    Usage: ,webhook create <name>
+    Permission: MANAGE_WEBHOOKS
+  - Name: list
+    Description: List all available webhooks in the server
+    Usage: ,webhook list
+    Permission: NONE
+
+Command: fakepermissions
+Description: Set up fake permissions for a role through the bot
+Category: Other
+Permission: SERVER_OWNER
+Usage: ,fakepermissions
+Subcommands:
+  - Name: add
+    Description: Grant a fake permission to a role
+    Usage: ,fakepermissions add <role> <permission>
+    Permission: SERVER_OWNER
+  - Name: remove
+    Description: Remove a fake permission from a role
+    Usage: ,fakepermissions remove <role> <permission>
+    Permission: SERVER_OWNER
+  - Name: reset
+    Description: Reset all fake permissions
+    Usage: ,fakepermissions reset
+    Permission: SERVER_OWNER
+  - Name: list
+    Description: List all fake permissions
+    Usage: ,fakepermissions list <role>
+    Permission: SERVER_OWNER
+
+Command: extractstickers
+Description: Send all of your server's stickers in a zip file
+Category: Other
+Permission: ADMINISTRATOR
+Usage: ,extractstickers
+
+Command: extractemotes
+Description: Send all of your server's emojis in a zip file
+Category: Other
+Permission: ADMINISTRATOR
+Usage: ,extractemotes
+
+Command: reposter
+Description: Manage, enable or disable social media reposting
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,reposter
+Subcommands:
+  - Name: embed
+    Description: Enable or disable embed attached to media
+    Usage: ,reposter embed <option>
+    Permission: MANAGE_GUILD
+  - Name: strict
+    Description: Enable or disable matching links throughout messages
+    Usage: ,reposter strict <option>
+    Permission: MANAGE_GUILD
+  - Name: suppress
+    Description: Enable or disable suppression of context links
+    Usage: ,reposter suppress <option>
+    Permission: MANAGE_GUILD
+  - Name: delete
+    Description: Enable or disable deletion of social media links
+    Usage: ,reposter delete <option>
+    Permission: MANAGE_GUILD
+  - Name: prefix
+    Description: Enable or disable bleed prefix for reposting
+    Usage: ,reposter prefix <option>
+    Permission: MANAGE_GUILD
+
+Command: suggest
+Description: Suggest a new idea or feature to server staff
+Category: Other
+Permission: NONE
+Usage: ,suggest
+Subcommands:
+  - Name: reactions
+    Description: Set custom reactions for new suggestions
+    Usage: ,suggest reactions <upvote> <downvote>
+    Permission: MANAGE_CHANNELS
+  - Name: consider
+    Description: Change a suggestion status to In Consideration
+    Usage: ,suggest consider <id>
+    Permission: STAFF_ONLY
+  - Name: progress
+    Description: Change a suggestion status to In Progress
+    Usage: ,suggest progress <id>
+    Permission: STAFF_ONLY
+  - Name: config
+    Description: View suggestion system configuration
+    Usage: ,suggest config
+    Permission: MANAGE_CHANNELS
+  - Name: threads
+    Description: Create a thread along with the suggestion message
+    Usage: ,suggest threads <setting>
+    Permission: MANAGE_CHANNELS
+  - Name: reply
+    Description: Reply to a suggestion
+    Usage: ,suggest reply <id> <comment>
+    Permission: STAFF_ONLY
+  - Name: lock
+    Description: Disable suggestions system
+    Usage: ,suggest lock
+    Permission: MANAGE_CHANNELS
+  - Name: deny
+    Description: Change a suggestion status to Denied
+    Usage: ,suggest deny <id>
+    Permission: STAFF_ONLY
+  - Name: ignore
+    Description: Prevent members or roles from creating suggestions
+    Usage: ,suggest ignore <member|role>
+    Permission: MANAGE_CHANNELS
+    Subcommands:
+      - Name: list
+        Description: List all ignored members or roles
+        Usage: ,suggest ignore list
+        Permission: MANAGE_CHANNELS
+  - Name: unlock
+    Description: Enable suggestions system
+    Usage: ,suggest unlock
+    Permission: MANAGE_CHANNELS
+  - Name: review
+    Description: Enable or disable review of suggestions before displayed publicly
+    Usage: ,suggest review <setting>
+    Permission: MANAGE_CHANNELS
+  - Name: review channel
+    Description: Set the review channel for suggestions that require approval
+    Usage: ,suggest review channel <channel>
+    Permission: MANAGE_CHANNELS
+  - Name: approve
+    Description: Change a suggestion status to Approved
+    Usage: ,suggest approve <id>
+    Permission: STAFF_ONLY
+  - Name: set
+    Description: Set the channel for new suggestions
+    Usage: ,suggest set <channel>
+    Permission: MANAGE_CHANNELS
+  - Name: reset
+    Description: Change a suggestion status to Pending
+    Usage: ,suggest reset <id>
+    Permission: STAFF_ONLY
+
+Command: customize
+Description: Customize the bot's server appearance
+Category: Other
+Permission: SERVER_OWNER
+Usage: ,customize
+Subcommands:
+  - Name: banner
+    Description: Customize the bot's server banner
+    Usage: ,customize banner <url>
+    Permission: SERVER_OWNER
+  - Name: bio
+    Description: Customize the bot's server bio
+    Usage: ,customize bio <text>
+    Permission: SERVER_OWNER
+  - Name: avatar
+    Description: Customize the bot's server avatar
+    Usage: ,customize avatar <url>
+    Permission: SERVER_OWNER
+
+Command: badge
+Description: Reward members for setting the guild tag
+Category: Other
+Permission: MANAGE_GUILD
+Usage: ,badge
+Subcommands:
+  - Name: channel
+    Description: Set an award channel for new guild tag members
+    Usage: ,badge channel <channel>
+    Permission: MANAGE_GUILD
+  - Name: role
+    Description: Award members for applying the guild tag
+    Usage: ,badge role <setting>
+    Permission: MANAGE_GUILD
+    Subcommands:
+      - Name: add
+        Description: Add a role to the award list
+        Usage: ,badge role add <role>
+        Permission: MANAGE_GUILD
+      - Name: remove
+        Description: Remove a role from the award list
+        Usage: ,badge role remove <role>
+        Permission: MANAGE_GUILD
+      - Name: list
+        Description: List all roles that can be awarded
+        Usage: ,badge role list
+        Permission: MANAGE_GUILD
+  - Name: sync
+    Description: Sync guild tag member roles
+    Usage: ,badge sync
+    Permission: MANAGE_GUILD
+  - Name: message
+    Description: Set an award message
+    Usage: ,badge message <message>
+    Permission: MANAGE_GUILD
+  - Name: message view
+    Description: View current award message
+    Usage: ,badge message view
+    Permission: MANAGE_GUILD
+
+Command: honeypot
+Description: Set up a bait channel to catch spammers
+Category: Other
+Permission: ADMINISTRATOR
+Usage: ,honeypot
+Subcommands:
+  - Name: list
+    Description: List all honey pot channels
+    Usage: ,honeypot list
+    Permission: ADMINISTRATOR
+  - Name: remove
+    Description: Remove a honey pot channel
+    Usage: ,honeypot remove <channel>
+    Permission: ADMINISTRATOR
+  - Name: add
+    Description: Add a honey pot channel
+    Usage: ,honeypot add <channel> <punishment>
+    Permission: ADMINISTRATOR
