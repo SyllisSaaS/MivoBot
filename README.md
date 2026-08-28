@@ -1,4 +1,4 @@
-# Discord Bot Launcher
+# MivoBot
 
 This repository contains a TypeScript Discord bot using `discord.js` v14.
 
